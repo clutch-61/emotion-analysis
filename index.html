@@ -213,21 +213,51 @@
                     <div class="case-icon">📊</div>
                     <div class="case-title">情感识别 & 分类</div>
                     <p>使用 BERT 预训练模型实现细粒度情感识别，支持积极、消极、中立等 7 类情感分类，准确率 92.13%。可应用于用户反馈分析、品牌声誉监测、内容质量评估。</p>
+                    <div class="case-demo">
+                        <div class="demo-label">示例识别结果</div>
+                        <div class="sentiment-bar positive">积极 68%</div>
+                        <div class="sentiment-bar neutral">中立 22%</div>
+                        <div class="sentiment-bar negative">消极 10%</div>
+                    </div>
                 </div>
                 <div class="case-item">
                     <div class="case-icon">📈</div>
                     <div class="case-title">传播趋势预测</div>
                     <p>基于梯度提升集成学习预测信息 8 小时内的传播热度变化，准确率 95.37%。帮助运营团队提前制定应对策略，对突发事件预警和舆情引导具有重要价值。</p>
+                    <div class="case-demo">
+                        <div class="demo-label">预测热度趋势（8小时）</div>
+                        <svg viewBox="0 0 200 60" class="mini-chart">
+                            <polyline points="10,50 40,35 70,20 100,25 130,40 160,30 190,45" stroke="#00e0ff" stroke-width="2" fill="none"/>
+                            <circle cx="40" cy="35" r="2" fill="#00e0ff"/>
+                            <circle cx="190" cy="45" r="2" fill="#00e0ff"/>
+                        </svg>
+                    </div>
                 </div>
                 <div class="case-item">
                     <div class="case-icon">🔍</div>
                     <div class="case-title">信息源溯源</div>
                     <p>采用多源融合算法（Shah-Zaman、LPSI、Jordan），准确定位谣言、观点、话题的原始发源地，准确率 89.42%。支持舆论阵地识别和虚假信息追踪。</p>
+                    <div class="case-demo">
+                        <div class="demo-label">溯源精度对比</div>
+                        <div class="accuracy-bar">
+                            <div class="bar-item">Shah-Zaman: 87%</div>
+                            <div class="bar-item">LPSI: 88%</div>
+                            <div class="bar-item">融合模型: 89.42%</div>
+                        </div>
+                    </div>
                 </div>
                 <div class="case-item">
                     <div class="case-icon">🎯</div>
                     <div class="case-title">干预策略指导</div>
                     <p>AI 助手根据情感倾向和传播态势，生成针对性的干预建议，包括发布内容、发布时机、目标人群等，成功率达 82.5%。用于负面舆情缓解和正面声量引导。</p>
+                    <div class="case-demo">
+                        <div class="demo-label">干预效果</div>
+                        <div class="effect-box">
+                            <span class="effect-tag success">✓ 舆情降温</span>
+                            <span class="effect-tag info">→ 转移话题</span>
+                            <span class="effect-tag boost">↑ 声量引导</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

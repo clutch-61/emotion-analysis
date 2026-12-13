@@ -329,6 +329,108 @@ body {
     font-size: 16px;
     color: var(--text-secondary);
     line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.case-demo {
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 224, 255, 0.2);
+    margin-top: 20px;
+}
+
+.demo-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #00e0ff;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* 情感分布条 */
+.sentiment-bar {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sentiment-bar.positive {
+    background: rgba(0, 200, 100, 0.15);
+    color: #00c864;
+    border-left: 3px solid #00c864;
+}
+
+.sentiment-bar.neutral {
+    background: rgba(100, 150, 200, 0.15);
+    color: #6496c8;
+    border-left: 3px solid #6496c8;
+}
+
+.sentiment-bar.negative {
+    background: rgba(200, 100, 100, 0.15);
+    color: #ff6b6b;
+    border-left: 3px solid #ff6b6b;
+}
+
+/* 迷你图表 */
+.mini-chart {
+    width: 100%;
+    height: 60px;
+    display: block;
+}
+
+/* 准确率条 */
+.accuracy-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.bar-item {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 8px 12px;
+    background: rgba(0, 224, 255, 0.05);
+    border-left: 3px solid #00e0ff;
+    border-radius: 2px;
+}
+
+/* 效果标签 */
+.effect-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.effect-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.effect-tag.success {
+    background: rgba(0, 200, 100, 0.2);
+    color: #00c864;
+    border: 1px solid rgba(0, 200, 100, 0.4);
+}
+
+.effect-tag.info {
+    background: rgba(0, 150, 200, 0.2);
+    color: #0096c8;
+    border: 1px solid rgba(0, 150, 200, 0.4);
+}
+
+.effect-tag.boost {
+    background: rgba(200, 150, 0, 0.2);
+    color: #c89600;
+    border: 1px solid rgba(200, 150, 0, 0.4);
 }
 
 .flow {
