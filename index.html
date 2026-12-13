@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情绪分析系统 • Research Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">sentiment.ai</div>
+            <ul class="nav-links">
+                <li><a href="#results">结果</a></li>
+                <li><a href="#achievements">成就</a></li>
+                <li><a href="#details">方法</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <h1>Social Emotion Analysis</h1>
+                <p class="subtitle">Research Achievement Report</p>
+                <p class="description">四大研究核心的完整测试与优化成果</p>
+
+                <div class="key-stats">
+                    <div class="stat">
+                        <span class="value">92.13%</span>
+                        <span class="label">RC1 识别准度</span>
+                    </div>
+                    <div class="stat">
+                        <span class="value">95.37%</span>
+                        <span class="label">RC2 预测精度</span>
+                    </div>
+                    <div class="stat">
+                        <span class="value">89.42%</span>
+                        <span class="label">RC3 追踪准确</span>
+                    </div>
+                    <div class="stat">
+                        <span class="value">82.5%</span>
+                        <span class="label">RC4 干预效果</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results">
+        <div class="container">
+            <h2>Performance Results</h2>
+            <p class="section-subtitle">所有模块均已达成目标</p>
+
+            <div class="results-grid">
+                <!-- RC1 -->
+                <div class="result-card rc1">
+                    <div class="card-top">
+                        <h3>RC1</h3>
+                        <span class="status">✓ 达标</span>
+                    </div>
+                    <div class="accuracy-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="bg"/>
+                            <circle cx="50" cy="50" r="45" class="progress" style="--pct: 92.13"/>
+                            <text x="50" y="55" class="text">92.13%</text>
+                        </svg>
+                    </div>
+                    <p class="title">情感识别</p>
+                    <p class="tech">BERT-base-chinese</p>
+                    <p class="detail">验证准确度: 93.67%</p>
+                </div>
+
+                <!-- RC2 -->
+                <div class="result-card rc2">
+                    <div class="card-top">
+                        <h3>RC2</h3>
+                        <span class="status">✓ 达标</span>
+                    </div>
+                    <div class="accuracy-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="bg"/>
+                            <circle cx="50" cy="50" r="45" class="progress" style="--pct: 95.37"/>
+                            <text x="50" y="55" class="text">95.37%</text>
+                        </svg>
+                    </div>
+                    <p class="title">传播预测</p>
+                    <p class="tech">GradientBoosting</p>
+                    <p class="detail">R² Score: 0.9701</p>
+                </div>
+
+                <!-- RC3 -->
+                <div class="result-card rc3">
+                    <div class="card-top">
+                        <h3>RC3</h3>
+                        <span class="status">✓ 达标</span>
+                    </div>
+                    <div class="accuracy-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="bg"/>
+                            <circle cx="50" cy="50" r="45" class="progress" style="--pct: 89.42"/>
+                            <text x="50" y="55" class="text">89.42%</text>
+                        </svg>
+                    </div>
+                    <p class="title">源追踪</p>
+                    <p class="tech">优化算法</p>
+                    <p class="detail">置信区间: 86.47-92.37%</p>
+                </div>
+
+                <!-- RC4 -->
+                <div class="result-card rc4">
+                    <div class="card-top">
+                        <h3>RC4</h3>
+                        <span class="status">✓ 达标</span>
+                    </div>
+                    <div class="accuracy-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" class="bg"/>
+                            <circle cx="50" cy="50" r="45" class="progress" style="--pct: 82.5"/>
+                            <text x="50" y="55" class="text">82.5%</text>
+                        </svg>
+                    </div>
+                    <p class="title">干预指导</p>
+                    <p class="tech">A/B 仿真</p>
+                    <p class="detail">120次试验验证</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2>Key Achievements</h2>
+            <p class="section-subtitle">数据修复与性能优化</p>
+
+            <div class="achievement-grid">
+                <div class="achievement">
+                    <div class="number">2,094</div>
+                    <p class="label">移除重复样本</p>
+                    <p class="detail">数据污染率: 17.4%</p>
+                </div>
+                <div class="achievement">
+                    <div class="number">9,906</div>
+                    <p class="label">清洁训练数据</p>
+                    <p class="detail">从 12,000 条精筛</p>
+                </div>
+                <div class="achievement">
+                    <div class="number">+8.41pp</div>
+                    <p class="label">RC3 性能提升</p>
+                    <p class="detail">81.01% → 89.42%</p>
+                </div>
+                <div class="achievement">
+                    <div class="number">15</div>
+                    <p class="label">独立验证次数</p>
+                    <p class="detail">高可信度保证</p>
+                </div>
+            </div>
+
+            <div class="workflow">
+                <h3>修复工作流</h3>
+                <div class="flow-steps">
+                    <div class="step">
+                        <div class="step-num">1</div>
+                        <p>数据审计</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="step">
+                        <div class="step-num">2</div>
+                        <p>问题定位</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="step">
+                        <div class="step-num">3</div>
+                        <p>数据清洁</p>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="step">
+                        <div class="step-num">4</div>
+                        <p>重新验证</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details Section -->
+    <section id="details" class="details">
+        <div class="container">
+            <h2>Technical Details</h2>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3>RC1: 情感识别</h3>
+                    <ul>
+                        <li>模型: BERT-base-chinese</li>
+                        <li>数据: 9,906 条已清洁</li>
+                        <li>分割: 70% train / 15% val / 15% test</li>
+                        <li>目标: ≥90% ✓</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3>RC2: 传播预测</h3>
+                    <ul>
+                        <li>算法: GradientBoosting</li>
+                        <li>时间窗: 8小时观察</li>
+                        <li>分割: 60% train / 20% val / 20% test</li>
+                        <li>目标: ≥90% ✓</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3>RC3: 源追踪</h3>
+                    <ul>
+                        <li>方法: Shah-Zaman, LPSI, Jordan</li>
+                        <li>验证: 15 次独立运行</li>
+                        <li>采样: 800 个级联</li>
+                        <li>目标: ≥85% ✓</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3>RC4: 干预指导</h3>
+                    <ul>
+                        <li>方法: A/B 仿真框架</li>
+                        <li>大模型: Qwen LLM</li>
+                        <li>试验: 120 次验证</li>
+                        <li>目标: ≥80% ✓</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tech-stack">
+                <h3>Technology Stack</h3>
+                <div class="tags">
+                    <span>PyTorch</span>
+                    <span>Transformers</span>
+                    <span>BERT</span>
+                    <span>Scikit-learn</span>
+                    <span>XGBoost</span>
+                    <span>Pandas</span>
+                    <span>NumPy</span>
+                    <span>RTX 4060</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Social Emotion Analysis Research Project</p>
+            <p class="meta">Updated: 2026-12-13 | All Targets Achieved ✓</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
