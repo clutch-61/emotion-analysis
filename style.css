@@ -479,6 +479,32 @@ body {
     opacity: 0.7;
 }
 
+/* ========== System Flow ========== */
+.system-flow {
+    background: var(--bg-primary);
+}
+
+.system-flow h2 {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.architecture-diagram {
+    width: 100%;
+    height: auto;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: block;
+}
+
+.architecture-diagram rect {
+    transition: all 0.3s;
+}
+
+.architecture-diagram rect:hover {
+    filter: drop-shadow(0 0 12px #00e0ff);
+}
+
 /* ========== Responsive ========== */
 @media (max-width: 1024px) {
     .container {

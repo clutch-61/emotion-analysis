@@ -54,6 +54,64 @@
         </div>
     </section>
 
+    <section class="section system-flow">
+        <div class="container">
+            <h2>System Architecture</h2>
+            <svg viewBox="0 0 1200 300" class="architecture-diagram">
+                <!-- 输入 -->
+                <rect x="50" y="120" width="140" height="60" fill="#1a1a1a" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                <text x="120" y="155" text-anchor="middle" fill="#00e0ff" font-size="14" font-weight="600">Social Data</text>
+
+                <!-- 箭头到RC1 -->
+                <path d="M 190 150 L 240 150" stroke="#333333" stroke-width="2" fill="none"/>
+
+                <!-- RC1 -->
+                <rect x="240" y="100" width="140" height="100" fill="#252525" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                <text x="310" y="135" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">RC1</text>
+                <text x="310" y="155" text-anchor="middle" fill="#a0a0a0" font-size="11">Emotion</text>
+                <text x="310" y="175" text-anchor="middle" fill="#a0a0a0" font-size="11">Recognition</text>
+                <text x="310" y="195" text-anchor="middle" fill="#00e0ff" font-size="11" font-weight="600">92.13%</text>
+
+                <!-- RC1到RC2 -->
+                <path d="M 380 150 L 430 150" stroke="#333333" stroke-width="2" fill="none"/>
+
+                <!-- RC2 -->
+                <rect x="430" y="100" width="140" height="100" fill="#252525" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                <text x="500" y="135" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">RC2</text>
+                <text x="500" y="155" text-anchor="middle" fill="#a0a0a0" font-size="11">Propagation</text>
+                <text x="500" y="175" text-anchor="middle" fill="#a0a0a0" font-size="11">Prediction</text>
+                <text x="500" y="195" text-anchor="middle" fill="#00e0ff" font-size="11" font-weight="600">95.37%</text>
+
+                <!-- RC2到RC3 -->
+                <path d="M 570 150 L 620 150" stroke="#333333" stroke-width="2" fill="none"/>
+
+                <!-- RC3 -->
+                <rect x="620" y="100" width="140" height="100" fill="#252525" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                <text x="690" y="135" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">RC3</text>
+                <text x="690" y="155" text-anchor="middle" fill="#a0a0a0" font-size="11">Source</text>
+                <text x="690" y="175" text-anchor="middle" fill="#a0a0a0" font-size="11">Tracing</text>
+                <text x="690" y="195" text-anchor="middle" fill="#00e0ff" font-size="11" font-weight="600">89.42%</text>
+
+                <!-- RC3到RC4 -->
+                <path d="M 760 150 L 810 150" stroke="#333333" stroke-width="2" fill="none"/>
+
+                <!-- RC4 -->
+                <rect x="810" y="100" width="140" height="100" fill="#252525" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                <text x="880" y="135" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">RC4</text>
+                <text x="880" y="155" text-anchor="middle" fill="#a0a0a0" font-size="11">Intervention</text>
+                <text x="880" y="175" text-anchor="middle" fill="#a0a0a0" font-size="11">Guidance</text>
+                <text x="880" y="195" text-anchor="middle" fill="#00e0ff" font-size="11" font-weight="600">82.5%</text>
+
+                <!-- RC4到输出 -->
+                <path d="M 950 150 L 1000 150" stroke="#333333" stroke-width="2" fill="none"/>
+
+                <!-- 输出 -->
+                <rect x="1000" y="120" width="140" height="60" fill="#1a1a1a" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                <text x="1070" y="155" text-anchor="middle" fill="#00e0ff" font-size="14" font-weight="600">Decision</text>
+            </svg>
+        </div>
+    </section>
+
     <section id="results" class="section results">
         <div class="container">
             <h2>Performance Metrics</h2>
@@ -179,6 +237,64 @@
         <div class="container">
             <h2>Technical Architecture</h2>
             <p class="section-lead">系统采用模块化设计，每个研究核心独立训练与验证。通过 GPU 加速计算和分布式处理，支持大规模数据并行推理。核心技术栈基于 PyTorch、Transformers、Scikit-learn 等业界领先开源框架。</p>
+
+            <svg viewBox="0 0 1200 350" class="tech-stack-diagram">
+                <!-- 应用层 -->
+                <rect x="150" y="20" width="900" height="60" fill="rgba(0, 224, 255, 0.1)" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                <text x="600" y="55" text-anchor="middle" fill="#00e0ff" font-size="14" font-weight="700">Application Layer</text>
+
+                <!-- 应用层箭头 -->
+                <path d="M 600 80 L 600 120" stroke="#333333" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+
+                <!-- 算法框架层 -->
+                <g>
+                    <rect x="100" y="120" width="220" height="80" fill="rgba(37, 37, 37, 0.8)" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                    <text x="210" y="145" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">PyTorch</text>
+                    <text x="210" y="165" text-anchor="middle" fill="#a0a0a0" font-size="10">Deep Learning</text>
+                    <text x="210" y="190" text-anchor="middle" fill="#a0a0a0" font-size="10">Framework</text>
+                </g>
+
+                <g>
+                    <rect x="390" y="120" width="220" height="80" fill="rgba(37, 37, 37, 0.8)" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                    <text x="500" y="145" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">Transformers</text>
+                    <text x="500" y="165" text-anchor="middle" fill="#a0a0a0" font-size="10">NLP Models</text>
+                    <text x="500" y="190" text-anchor="middle" fill="#a0a0a0" font-size="10">Library</text>
+                </g>
+
+                <g>
+                    <rect x="680" y="120" width="220" height="80" fill="rgba(37, 37, 37, 0.8)" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                    <text x="790" y="145" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">Scikit-learn</text>
+                    <text x="790" y="165" text-anchor="middle" fill="#a0a0a0" font-size="10">ML Algorithms</text>
+                    <text x="790" y="190" text-anchor="middle" fill="#a0a0a0" font-size="10">Package</text>
+                </g>
+
+                <!-- 箭头到数据层 -->
+                <path d="M 210 200 L 210 240" stroke="#333333" stroke-width="2" fill="none"/>
+                <path d="M 500 200 L 500 240" stroke="#333333" stroke-width="2" fill="none"/>
+                <path d="M 790 200 L 790 240" stroke="#333333" stroke-width="2" fill="none"/>
+
+                <!-- 数据处理层 -->
+                <g>
+                    <rect x="100" y="240" width="300" height="80" fill="rgba(37, 37, 37, 0.8)" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                    <text x="250" y="265" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">Data Processing</text>
+                    <text x="250" y="285" text-anchor="middle" fill="#a0a0a0" font-size="10">Pandas / NumPy</text>
+                    <text x="250" y="305" text-anchor="middle" fill="#a0a0a0" font-size="10">9,906 Clean Samples</text>
+                </g>
+
+                <g>
+                    <rect x="500" y="240" width="300" height="80" fill="rgba(37, 37, 37, 0.8)" stroke="#00e0ff" stroke-width="2" rx="4"/>
+                    <text x="650" y="265" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">GPU Acceleration</text>
+                    <text x="650" y="285" text-anchor="middle" fill="#a0a0a0" font-size="10">CUDA / RTX 4060</text>
+                    <text x="650" y="305" text-anchor="middle" fill="#a0a0a0" font-size="10">Parallel Computing</text>
+                </g>
+
+                <!-- 箭头标记 -->
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                        <polygon points="0 0, 10 5, 0 10" fill="#333333"/>
+                    </marker>
+                </defs>
+            </svg>
 
             <div class="tech-cards">
                 <div class="tech-card">
