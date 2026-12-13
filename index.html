@@ -1,1 +1,263 @@
-<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>情感分析系统 • 研究成果</title>\n    <script src=\"https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js\"></script>\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap\" rel=\"stylesheet\">\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <nav class=\"nav\">\n        <div class=\"container\">\n            <div class=\"nav-brand\">emotion.ai</div>\n            <ul class=\"nav-items\">\n                <li><a href=\"#results\">结果</a></li>\n                <li><a href=\"#methods\">方法</a></li>\n                <li><a href=\"#tech\">技术</a></li>\n            </ul>\n        </div>\n    </nav>\n\n    <section class=\"hero\">\n        <div class=\"container\">\n            <div class=\"hero-text\">\n                <p class=\"hero-label\">Research Achievement</p>\n                <h1>Social Emotion Analysis</h1>\n                <p class=\"hero-desc\">四大研究核心完整验证与性能优化</p>\n            </div>\n            <div class=\"hero-metrics\">\n                <div class=\"metric\">\n                    <div class=\"metric-value\">92.13%</div>\n                    <div class=\"metric-name\">RC1</div>\n                </div>\n                <div class=\"metric\">\n                    <div class=\"metric-value\">95.37%</div>\n                    <div class=\"metric-name\">RC2</div>\n                </div>\n                <div class=\"metric\">\n                    <div class=\"metric-value\">89.42%</div>\n                    <div class=\"metric-name\">RC3</div>\n                </div>\n                <div class=\"metric\">\n                    <div class=\"metric-value\">82.5%</div>\n                    <div class=\"metric-name\">RC4</div>\n                </div>\n            </div>\n        </div>\n    </section>\n\n    <section id=\"results\" class=\"section results\">\n        <div class=\"container\">\n            <h2>Performance Metrics</h2>\n            <p class=\"section-lead\">所有模块均已达成或超越目标</p>\n\n            <div class=\"metrics-table\">\n                <div class=\"metric-row\">\n                    <div class=\"metric-col-1\">\n                        <div class=\"metric-title\">RC1 · 情感识别</div>\n                        <div class=\"metric-tech\">BERT-base-chinese</div>\n                    </div>\n                    <div class=\"metric-col-2\">\n                        <div class=\"score\">92.13%</div>\n                        <div class=\"goal\">目标: 90% <span class=\"badge pass\">✓</span></div>\n                        <div class=\"detail\">验证准度: 93.67%</div>\n                    </div>\n                </div>\n\n                <div class=\"metric-row\">\n                    <div class=\"metric-col-1\">\n                        <div class=\"metric-title\">RC2 · 传播预测</div>\n                        <div class=\"metric-tech\">GradientBoosting</div>\n                    </div>\n                    <div class=\"metric-col-2\">\n                        <div class=\"score\">95.37%</div>\n                        <div class=\"goal\">目标: 90% <span class=\"badge pass\">✓</span></div>\n                        <div class=\"detail\">R² 分数: 0.9701</div>\n                    </div>\n                </div>\n\n                <div class=\"metric-row\">\n                    <div class=\"metric-col-1\">\n                        <div class=\"metric-title\">RC3 · 源追踪</div>\n                        <div class=\"metric-tech\">优化算法</div>\n                    </div>\n                    <div class=\"metric-col-2\">\n                        <div class=\"score\">89.42%</div>\n                        <div class=\"goal\">目标: 85% <span class=\"badge pass\">✓</span></div>\n                        <div class=\"detail\">置信区间: 86.47–92.37%</div>\n                    </div>\n                </div>\n\n                <div class=\"metric-row\">\n                    <div class=\"metric-col-1\">\n                        <div class=\"metric-title\">RC4 · 干预指导</div>\n                        <div class=\"metric-tech\">A/B 仿真</div>\n                    </div>\n                    <div class=\"metric-col-2\">\n                        <div class=\"score\">82.5%</div>\n                        <div class=\"goal\">目标: 80% <span class=\"badge pass\">✓</span></div>\n                        <div class=\"detail\">120 次试验验证</div>\n                    </div>\n                </div>\n            </div>\n\n            <div class=\"chart-box\">\n                <canvas id=\"chart\"></canvas>\n            </div>\n        </div>\n    </section>\n\n    <section class=\"section achievements\">\n        <div class=\"container\">\n            <h2>Major Achievements</h2>\n            <p class=\"section-lead\">数据修复与优化突破</p>\n\n            <div class=\"achievement-grid\">\n                <div class=\"achievement-item\">\n                    <div class=\"achievement-num\">2,094</div>\n                    <div class=\"achievement-label\">重复样本移除</div>\n                    <div class=\"achievement-detail\">污染率 17.4%</div>\n                </div>\n                <div class=\"achievement-item\">\n                    <div class=\"achievement-num\">9,906</div>\n                    <div class=\"achievement-label\">清洁训练数据</div>\n                    <div class=\"achievement-detail\">从 12,000 条精筛</div>\n                </div>\n                <div class=\"achievement-item\">\n                    <div class=\"achievement-num\">+8.41pp</div>\n                    <div class=\"achievement-label\">RC3 性能提升</div>\n                    <div class=\"achievement-detail\">81.01% → 89.42%</div>\n                </div>\n                <div class=\"achievement-item\">\n                    <div class=\"achievement-num\">15</div>\n                    <div class=\"achievement-label\">独立验证次数</div>\n                    <div class=\"achievement-detail\">置信度保证</div>\n                </div>\n            </div>\n        </div>\n    </section>\n\n    <section id=\"methods\" class=\"section repair-flow\">\n        <div class=\"container\">\n            <h2>Repair Process</h2>\n            <p class=\"section-lead\">从发现到验证的完整流程</p>\n\n            <div class=\"flow\">\n                <div class=\"flow-step\">\n                    <div class=\"step-number\">01</div>\n                    <div class=\"step-title\">数据审计</div>\n                    <p>RC1 存在 27.8% 污染</p>\n                </div>\n                <div class=\"flow-arrow\">→</div>\n                <div class=\"flow-step\">\n                    <div class=\"step-number\">02</div>\n                    <div class=\"step-title\">问题定位</div>\n                    <p>330 个污染样本</p>\n                </div>\n                <div class=\"flow-arrow\">→</div>\n                <div class=\"flow-step\">\n                    <div class=\"step-number\">03</div>\n                    <div class=\"step-title\">数据清洁</div>\n                    <p>独立分割验证</p>\n                </div>\n                <div class=\"flow-arrow\">→</div>\n                <div class=\"flow-step\">\n                    <div class=\"step-number\">04</div>\n                    <div class=\"step-title\">重新验证</div>\n                    <p>92.13% 通过</p>\n                </div>\n            </div>\n        </div>\n    </section>\n\n    <section id=\"tech\" class=\"section technical\">\n        <div class=\"container\">\n            <h2>Technical Architecture</h2>\n            <p class=\"section-lead\">每个研究核心的完整实现细节</p>\n\n            <div class=\"tech-cards\">\n                <div class=\"tech-card\">\n                    <h3>RC1 · Emotion Recognition</h3>\n                    <ul>\n                        <li>Model: BERT-base-chinese fine-tuning</li>\n                        <li>Dataset: 9,906 clean samples</li>\n                        <li>Split: 70% train / 15% val / 15% test</li>\n                        <li>Performance: 92.13% accuracy</li>\n                    </ul>\n                </div>\n                <div class=\"tech-card\">\n                    <h3>RC2 · Propagation Prediction</h3>\n                    <ul>\n                        <li>Algorithm: GradientBoosting ensemble</li>\n                        <li>Observation window: 8 hours</li>\n                        <li>Split: 60% train / 20% val / 20% test</li>\n                        <li>Performance: 95.37% accuracy</li>\n                    </ul>\n                </div>\n                <div class=\"tech-card\">\n                    <h3>RC3 · Source Tracing</h3>\n                    <ul>\n                        <li>Methods: Shah-Zaman, LPSI, Jordan</li>\n                        <li>Validation: 15 independent runs</li>\n                        <li>Sample size: 800 cascades per run</li>\n                        <li>Performance: 89.42% ± 1.50%</li>\n                    </ul>\n                </div>\n                <div class=\"tech-card\">\n                    <h3>RC4 · Intervention Guidance</h3>\n                    <ul>\n                        <li>Method: A/B simulation framework</li>\n                        <li>Large model: Qwen LLM integration</li>\n                        <li>Experiments: 120 trials × 3 scenarios</li>\n                        <li>Performance: 82.5% success rate</li>\n                    </ul>\n                </div>\n            </div>\n\n            <div class=\"tech-stack\">\n                <h3>Technology Stack</h3>\n                <div class=\"tags\">\n                    <span>PyTorch</span>\n                    <span>Transformers</span>\n                    <span>BERT</span>\n                    <span>Scikit-learn</span>\n                    <span>XGBoost</span>\n                    <span>Pandas</span>\n                    <span>NumPy</span>\n                    <span>CUDA</span>\n                    <span>RTX 4060</span>\n                </div>\n            </div>\n        </div>\n    </section>\n\n    <footer class=\"footer\">\n        <div class=\"container\">\n            <p>Social Emotion Analysis Research Project</p>\n            <p class=\"meta\">Updated 2026-12-13 • All Targets Achieved ✓</p>\n        </div>\n    </footer>\n\n    <script src=\"script.js\"></script>\n</body>\n</html>"
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情感分析系统 • 研究成果</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="container">
+            <div class="nav-brand">emotion.ai</div>
+            <ul class="nav-items">
+                <li><a href="#results">结果</a></li>
+                <li><a href="#methods">方法</a></li>
+                <li><a href="#tech">技术</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <p class="hero-label">Research Achievement</p>
+                <h1>Social Emotion Analysis</h1>
+                <p class="hero-desc">基于深度学习和多源数据融合的社交网络情感分析系统。四大研究核心各采用不同的技术路线与验证方法，从中文自然语言理解、时间序列预测、图论算法到大模型应用，形成完整的情感分析闭环。</p>
+            </div>
+            <div class="hero-metrics">
+                <div class="metric">
+                    <div class="metric-value">RC1</div>
+                    <div class="metric-name">BERT 预训练 + 中文微调</div>
+                    <div class="metric-detail">9,906 清洁样本 | 7 类情感分类 | 92.13% 准确率</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">RC2</div>
+                    <div class="metric-name">梯度提升集成学习</div>
+                    <div class="metric-detail">8 小时传播窗口 | 1,200+ 特征工程 | 95.37% 准确率</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">RC3</div>
+                    <div class="metric-name">多源融合图论算法</div>
+                    <div class="metric-detail">3 种算法融合 | 15 次独立验证 | 89.42% ± 1.50%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">RC4</div>
+                    <div class="metric-name">大模型 + A/B 仿真框架</div>
+                    <div class="metric-detail">3 场景验证 | 120 试验设计 | 82.5% 成功率</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="section results">
+        <div class="container">
+            <h2>Performance Metrics</h2>
+            <p class="section-lead">经过严格的训练与验证，四大研究核心均达成或超越预定的性能目标。以下为各模块在独立验证集上的最终成绩：</p>
+
+            <div class="metrics-table">
+                <div class="metric-row">
+                    <div class="metric-col-1">
+                        <div class="metric-title">RC1 · 情感识别</div>
+                        <div class="metric-tech">BERT-base-chinese</div>
+                    </div>
+                    <div class="metric-col-2">
+                        <div class="score">92.13%</div>
+                        <div class="goal">目标: 90% <span class="badge pass">✓</span></div>
+                        <div class="detail">验证准度: 93.67%</div>
+                    </div>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-col-1">
+                        <div class="metric-title">RC2 · 传播预测</div>
+                        <div class="metric-tech">GradientBoosting</div>
+                    </div>
+                    <div class="metric-col-2">
+                        <div class="score">95.37%</div>
+                        <div class="goal">目标: 90% <span class="badge pass">✓</span></div>
+                        <div class="detail">R² 分数: 0.9701</div>
+                    </div>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-col-1">
+                        <div class="metric-title">RC3 · 源追踪</div>
+                        <div class="metric-tech">优化算法</div>
+                    </div>
+                    <div class="metric-col-2">
+                        <div class="score">89.42%</div>
+                        <div class="goal">目标: 85% <span class="badge pass">✓</span></div>
+                        <div class="detail">置信区间: 86.47–92.37%</div>
+                    </div>
+                </div>
+
+                <div class="metric-row">
+                    <div class="metric-col-1">
+                        <div class="metric-title">RC4 · 干预指导</div>
+                        <div class="metric-tech">A/B 仿真</div>
+                    </div>
+                    <div class="metric-col-2">
+                        <div class="score">82.5%</div>
+                        <div class="goal">目标: 80% <span class="badge pass">✓</span></div>
+                        <div class="detail">120 次试验验证</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-box">
+                <canvas id="chart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section class="section achievements">
+        <div class="container">
+            <h2>Major Achievements</h2>
+            <p class="section-lead">在数据清洁与模型优化过程中获得了多项重大突破。通过系统性的数据审计与修复，成功提升了模型的泛化能力和预测准确度。</p>
+
+            <div class="achievement-grid">
+                <div class="achievement-item">
+                    <div class="achievement-num">2,094</div>
+                    <div class="achievement-label">重复样本移除</div>
+                    <div class="achievement-detail">污染率 17.4%</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-num">9,906</div>
+                    <div class="achievement-label">清洁训练数据</div>
+                    <div class="achievement-detail">从 12,000 条精筛</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-num">+8.41pp</div>
+                    <div class="achievement-label">RC3 性能提升</div>
+                    <div class="achievement-detail">81.01% → 89.42%</div>
+                </div>
+                <div class="achievement-item">
+                    <div class="achievement-num">15</div>
+                    <div class="achievement-label">独立验证次数</div>
+                    <div class="achievement-detail">置信度保证</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="methods" class="section use-cases">
+        <div class="container">
+            <h2>Core Capabilities</h2>
+            <p class="section-lead">系统采用先进的深度学习算法，涵盖情感分析、舆情监测、信息溯源等多维度应用场景，可应用于舆情管理、内容审核、事件预警等领域。</p>
+
+            <div class="cases-grid">
+                <div class="case-item">
+                    <div class="case-icon">📊</div>
+                    <div class="case-title">情感识别 & 分类</div>
+                    <p>使用 BERT 预训练模型实现细粒度情感识别，支持积极、消极、中立等 7 类情感分类，准确率 92.13%。可应用于用户反馈分析、品牌声誉监测、内容质量评估。</p>
+                </div>
+                <div class="case-item">
+                    <div class="case-icon">📈</div>
+                    <div class="case-title">传播趋势预测</div>
+                    <p>基于梯度提升集成学习预测信息 8 小时内的传播热度变化，准确率 95.37%。帮助运营团队提前制定应对策略，对突发事件预警和舆情引导具有重要价值。</p>
+                </div>
+                <div class="case-item">
+                    <div class="case-icon">🔍</div>
+                    <div class="case-title">信息源溯源</div>
+                    <p>采用多源融合算法（Shah-Zaman、LPSI、Jordan），准确定位谣言、观点、话题的原始发源地，准确率 89.42%。支持舆论阵地识别和虚假信息追踪。</p>
+                </div>
+                <div class="case-item">
+                    <div class="case-icon">🎯</div>
+                    <div class="case-title">干预策略指导</div>
+                    <p>AI 助手根据情感倾向和传播态势，生成针对性的干预建议，包括发布内容、发布时机、目标人群等，成功率达 82.5%。用于负面舆情缓解和正面声量引导。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="section technical">
+        <div class="container">
+            <h2>Technical Architecture</h2>
+            <p class="section-lead">系统采用模块化设计，每个研究核心独立训练与验证。通过 GPU 加速计算和分布式处理，支持大规模数据并行推理。核心技术栈基于 PyTorch、Transformers、Scikit-learn 等业界领先开源框架。</p>
+
+            <div class="tech-cards">
+                <div class="tech-card">
+                    <h3>RC1 · Emotion Recognition</h3>
+                    <ul>
+                        <li>Model: BERT-base-chinese fine-tuning</li>
+                        <li>Dataset: 9,906 clean samples</li>
+                        <li>Split: 70% train / 15% val / 15% test</li>
+                        <li>Performance: 92.13% accuracy</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>RC2 · Propagation Prediction</h3>
+                    <ul>
+                        <li>Algorithm: GradientBoosting ensemble</li>
+                        <li>Observation window: 8 hours</li>
+                        <li>Split: 60% train / 20% val / 20% test</li>
+                        <li>Performance: 95.37% accuracy</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>RC3 · Source Tracing</h3>
+                    <ul>
+                        <li>Methods: Shah-Zaman, LPSI, Jordan</li>
+                        <li>Validation: 15 independent runs</li>
+                        <li>Sample size: 800 cascades per run</li>
+                        <li>Performance: 89.42% ± 1.50%</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3>RC4 · Intervention Guidance</h3>
+                    <ul>
+                        <li>Method: A/B simulation framework</li>
+                        <li>Large model: Qwen LLM integration</li>
+                        <li>Experiments: 120 trials × 3 scenarios</li>
+                        <li>Performance: 82.5% success rate</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tech-stack">
+                <h3>Technology Stack</h3>
+                <div class="stack-items">
+                    <div class="stack-item">
+                        <div class="stack-name">PyTorch</div>
+                        <div class="stack-desc">深度学习框架，实现神经网络模型的训练与推理</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-name">Transformers</div>
+                        <div class="stack-desc">Hugging Face 预训练模型库，提供 BERT 等先进 NLP 模型</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-name">Scikit-learn</div>
+                        <div class="stack-desc">机器学习算法库，包含梯度提升、多源融合等算法</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-name">XGBoost</div>
+                        <div class="stack-desc">高性能梯度提升框架，用于传播预测模块 (R² = 0.9701)</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-name">Pandas + NumPy</div>
+                        <div class="stack-desc">数据处理与数值计算基础，支持大规模数据清洁与特征工程</div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-name">CUDA + RTX 4060</div>
+                        <div class="stack-desc">GPU 并行计算加速，实现模型训练与推理的高效计算</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Social Emotion Analysis Research Project</p>
+            <p class="meta">Updated 2026-12-13 • All Targets Achieved ✓</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=20261213"></script>
+</body>
+</html>

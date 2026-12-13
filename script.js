@@ -1,1 +1,121 @@
-document.addEventListener('DOMContentLoaded', function() {\n    initChart();\n    animateOnScroll();\n});\n\nfunction initChart() {\n    const ctx = document.getElementById('chart');\n    if (!ctx) return;\n\n    new Chart(ctx, {\n        type: 'bar',\n        data: {\n            labels: ['RC1\\nEmotion', 'RC2\\nPropagation', 'RC3\\nTracing', 'RC4\\nGuidance'],\n            datasets: [\n                {\n                    label: 'Performance',\n                    data: [92.13, 95.37, 89.42, 82.5],\n                    backgroundColor: '#0969da',\n                    borderRadius: 0,\n                    borderSkipped: false,\n                },\n                {\n                    label: 'Target',\n                    data: [90, 90, 85, 80],\n                    type: 'line',\n                    borderColor: '#2da44e',\n                    backgroundColor: 'rgba(45, 164, 78, 0.05)',\n                    borderWidth: 2,\n                    fill: true,\n                    pointRadius: 4,\n                    pointBackgroundColor: '#2da44e',\n                    pointBorderColor: '#fff',\n                    pointBorderWidth: 2,\n                    tension: 0.3,\n                }\n            ]\n        },\n        options: {\n            responsive: true,\n            maintainAspectRatio: true,\n            plugins: {\n                legend: {\n                    display: true,\n                    position: 'top',\n                    labels: {\n                        font: {size: 12, weight: '600'},\n                        padding: 20,\n                        usePointStyle: true,\n                        color: '#57606a'\n                    }\n                },\n                tooltip: {\n                    backgroundColor: 'rgba(15, 17, 23, 0.95)',\n                    padding: 12,\n                    titleFont: {size: 12, weight: '600'},\n                    bodyFont: {size: 12},\n                    borderColor: 'rgba(255, 255, 255, 0.1)',\n                    borderWidth: 1,\n                    callbacks: {\n                        label: function(context) {\n                            return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + '%';\n                        }\n                    }\n                }\n            },\n            scales: {\n                y: {\n                    beginAtZero: true,\n                    max: 100,\n                    ticks: {\n                        font: {size: 11},\n                        color: '#57606a',\n                        callback: function(value) {\n                            return value + '%';\n                        }\n                    },\n                    grid: {\n                        color: 'rgba(0, 0, 0, 0.05)',\n                        drawBorder: false\n                    }\n                },\n                x: {\n                    ticks: {\n                        font: {size: 11, weight: '500'},\n                        color: '#57606a'\n                    },\n                    grid: {\n                        display: false,\n                        drawBorder: false\n                    }\n                }\n            }\n        }\n    });\n}\n\nfunction animateOnScroll() {\n    const observer = new IntersectionObserver((entries) => {\n        entries.forEach(entry => {\n            if (entry.isIntersecting) {\n                entry.target.style.opacity = '1';\n                entry.target.style.transform = 'translateY(0)';\n                observer.unobserve(entry.target);\n            }\n        });\n    }, {threshold: 0.1});\n\n    document.querySelectorAll('.metric-row, .achievement-item, .tech-card').forEach(el => {\n        el.style.opacity = '0';\n        el.style.transform = 'translateY(16px)';\n        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';\n        observer.observe(el);\n    });\n}\n\n// Number animation\nwindow.addEventListener('load', () => {\n    const numbers = document.querySelectorAll('.metric-value, .achievement-num, .score');\n    numbers.forEach(el => {\n        const finalValue = parseFloat(el.textContent);\n        const observer = new IntersectionObserver((entries) => {\n            if (entries[0].isIntersecting) {\n                animateNumber(el, 0, finalValue, 1200);\n                observer.unobserve(el);\n            }\n        }, {threshold: 0.5});\n        observer.observe(el);\n    });\n});\n\nfunction animateNumber(element, start, end, duration) {\n    const range = end - start;\n    const startTime = Date.now();\n    const isPercent = element.textContent.includes('%');\n\n    function update() {\n        const elapsed = Date.now() - startTime;\n        const progress = Math.min(elapsed / duration, 1);\n        const current = start + range * easeOutQuad(progress);\n\n        if (isPercent) {\n            element.textContent = current.toFixed(2) + '%';\n        } else {\n            element.textContent = current.toFixed(0);\n        }\n\n        if (progress < 1) {\n            requestAnimationFrame(update);\n        }\n    }\n\n    update();\n}\n\nfunction easeOutQuad(t) {\n    return t * (2 - t);\n}"
+// Chart initialization
+function initChart() {
+    const ctx = document.getElementById('chart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['RC1', 'RC2', 'RC3', 'RC4'],
+            datasets: [
+                {
+                    label: 'Performance',
+                    data: [92.13, 95.37, 89.42, 82.5],
+                    backgroundColor: '#00e0ff',
+                    borderRadius: 8,
+                    maxBarThickness: 60
+                },
+                {
+                    label: 'Target',
+                    type: 'line',
+                    data: [90, 90, 85, 80],
+                    borderColor: '#00e0ff',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: false,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#00e0ff'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                        font: { size: 14, family: "'Inter', sans-serif" },
+                        color: '#b4bcd9',
+                        padding: 20,
+                        usePointStyle: true
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: {
+                        font: { size: 12 },
+                        color: '#b4bcd9',
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    },
+                    grid: { color: '#3a4466' }
+                },
+                x: {
+                    ticks: {
+                        font: { size: 13 },
+                        color: '#b4bcd9'
+                    },
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+}
+
+// Number animation
+function animateNumbers() {
+    const numbers = document.querySelectorAll('.achievement-num, .score');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                entry.target.classList.add('animated');
+                animateValue(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    numbers.forEach(num => observer.observe(num));
+}
+
+function animateValue(element) {
+    const finalValue = parseFloat(element.textContent);
+    const duration = 1200;
+    const startTime = Date.now();
+
+    function easeOutQuad(t) {
+        return t * (2 - t);
+    }
+
+    function update() {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutQuad(progress);
+        const current = finalValue * eased;
+
+        if (element.classList.contains('metric-value') ||
+            element.classList.contains('score')) {
+            element.textContent = current.toFixed(2) + '%';
+        } else {
+            element.textContent = current.toLocaleString('en-US', {
+                maximumFractionDigits: 0
+            }).replace(/,/g, ',');
+        }
+
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        }
+    }
+
+    update();
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+    initChart();
+    animateNumbers();
+});
