@@ -15,8 +15,8 @@
         <div class="container">
             <div class="nav-brand">emotion.ai</div>
             <ul class="nav-items">
-                <li><a href="#results">结果</a></li>
-                <li><a href="#methods">方法</a></li>
+                <li><a href="#demo">演示</a></li>
+                <li><a href="#results">性能</a></li>
                 <li><a href="#tech">技术</a></li>
             </ul>
         </div>
@@ -25,90 +25,186 @@
     <section class="hero">
         <div class="container">
             <div class="hero-text">
-                <p class="hero-label">Research Achievement</p>
+                <p class="hero-label">Interactive Demo</p>
                 <h1>Social Emotion Analysis</h1>
-                <p class="hero-desc">基于深度学习和多源数据融合的社交网络情感分析系统。四大研究核心各采用不同的技术路线与验证方法，从中文自然语言理解、时间序列预测、图论算法到大模型应用，形成完整的情感分析闭环。</p>
+                <p class="hero-desc">基于深度学习和多源数据融合的社交网络情感分析系统。通过下方四个交互演示模块，体验情感识别、传播预测、信息溯源和干预策略四大核心功能。实时分析文本情感、预测传播趋势、追踪信息源头、获取干预建议。</p>
             </div>
             <div class="hero-metrics">
                 <div class="metric">
                     <div class="metric-value">RC1</div>
-                    <div class="metric-name">BERT 预训练 + 中文微调</div>
-                    <div class="metric-detail">9,906 清洁样本 | 7 类情感分类 | 92.13% 准确率</div>
+                    <div class="metric-name">情感识别</div>
+                    <div class="metric-detail">92.13% 准确率</div>
                 </div>
                 <div class="metric">
                     <div class="metric-value">RC2</div>
-                    <div class="metric-name">梯度提升集成学习</div>
-                    <div class="metric-detail">8 小时传播窗口 | 1,200+ 特征工程 | 95.37% 准确率</div>
+                    <div class="metric-name">传播预测</div>
+                    <div class="metric-detail">95.37% 准确率</div>
                 </div>
                 <div class="metric">
                     <div class="metric-value">RC3</div>
-                    <div class="metric-name">多源融合图论算法</div>
-                    <div class="metric-detail">3 种算法融合 | 15 次独立验证 | 89.42% ± 1.50%</div>
+                    <div class="metric-name">源信息溯源</div>
+                    <div class="metric-detail">89.42% 准确率</div>
                 </div>
                 <div class="metric">
                     <div class="metric-value">RC4</div>
-                    <div class="metric-name">大模型 + A/B 仿真框架</div>
-                    <div class="metric-detail">3 场景验证 | 120 试验设计 | 82.5% 成功率</div>
+                    <div class="metric-name">干预策略</div>
+                    <div class="metric-detail">82.5% 成功率</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section system-flow">
+    <section id="demo" class="section demo-section">
         <div class="container">
-            <h2>System Architecture</h2>
-            <svg viewBox="0 0 1200 300" class="architecture-diagram">
-                <!-- 输入 -->
-                <rect x="50" y="120" width="140" height="60" fill="#1a1a1a" stroke="#00e0ff" stroke-width="2" rx="4"/>
-                <text x="120" y="155" text-anchor="middle" fill="#00e0ff" font-size="14" font-weight="600">Social Data</text>
+            <h2>Interactive Demo</h2>
+            <p class="section-lead">选择下方任意一个演示模块进行交互，实时体验四大核心功能的强大能力。</p>
 
-                <!-- 箭头到RC1 -->
-                <path d="M 190 150 L 240 150" stroke="#333333" stroke-width="2" fill="none"/>
+            <div class="demo-grid">
+                <!-- RC1 情感识别 -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div class="demo-title">RC1 · 情感识别</div>
+                        <div class="demo-accuracy">92.13%</div>
+                    </div>
+                    <div class="demo-content">
+                        <textarea id="rc1Input" class="demo-input" placeholder="输入文本内容（如：这个产品真的很棒！我非常满意。）" rows="4"></textarea>
+                        <button class="demo-button" onclick="analyzeRC1()">🔍 分析情感</button>
+                    </div>
+                    <div id="rc1Output" class="demo-output hidden">
+                        <div class="output-label">情感分布结果</div>
+                        <div class="emotion-distribution">
+                            <div class="emotion-item">
+                                <div class="emotion-label">积极</div>
+                                <div class="emotion-bar">
+                                    <div class="emotion-fill positive" id="rc1Positive" style="width: 0%"></div>
+                                </div>
+                                <div class="emotion-value" id="rc1PositiveValue">0%</div>
+                            </div>
+                            <div class="emotion-item">
+                                <div class="emotion-label">中立</div>
+                                <div class="emotion-bar">
+                                    <div class="emotion-fill neutral" id="rc1Neutral" style="width: 0%"></div>
+                                </div>
+                                <div class="emotion-value" id="rc1NeutralValue">0%</div>
+                            </div>
+                            <div class="emotion-item">
+                                <div class="emotion-label">消极</div>
+                                <div class="emotion-bar">
+                                    <div class="emotion-fill negative" id="rc1Negative" style="width: 0%"></div>
+                                </div>
+                                <div class="emotion-value" id="rc1NegativeValue">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                <!-- RC1 -->
-                <rect x="240" y="100" width="140" height="100" fill="#252525" stroke="#00e0ff" stroke-width="2" rx="4"/>
-                <text x="310" y="135" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">RC1</text>
-                <text x="310" y="155" text-anchor="middle" fill="#a0a0a0" font-size="11">Emotion</text>
-                <text x="310" y="175" text-anchor="middle" fill="#a0a0a0" font-size="11">Recognition</text>
-                <text x="310" y="195" text-anchor="middle" fill="#00e0ff" font-size="11" font-weight="600">92.13%</text>
+                <!-- RC2 传播预测 -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div class="demo-title">RC2 · 传播预测</div>
+                        <div class="demo-accuracy">95.37%</div>
+                    </div>
+                    <div class="demo-content">
+                        <input type="text" id="rc2Input" class="demo-input" placeholder="输入话题或内容关键词（如：新产品发布）" />
+                        <button class="demo-button" onclick="analyzeRC2()">📈 预测趋势</button>
+                    </div>
+                    <div id="rc2Output" class="demo-output hidden">
+                        <div class="output-label">8小时传播趋势预测</div>
+                        <svg id="rc2Chart" viewBox="0 0 400 150" class="trend-chart">
+                            <defs>
+                                <linearGradient id="trendGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00e0ff;stop-opacity:0.3" />
+                                    <stop offset="100%" style="stop-color:#00e0ff;stop-opacity:0" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="150" fill="rgba(37,37,37,0.5)" rx="4"/>
+                            <text x="200" y="80" text-anchor="middle" fill="#a0a0a0" font-size="14">加载中...</text>
+                        </svg>
+                        <div class="trend-stats">
+                            <div class="stat-item">
+                                <span>峰值热度</span>
+                                <span id="rc2Peak">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>平均热度</span>
+                                <span id="rc2Avg">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                <!-- RC1到RC2 -->
-                <path d="M 380 150 L 430 150" stroke="#333333" stroke-width="2" fill="none"/>
+                <!-- RC3 信息源溯源 -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div class="demo-title">RC3 · 源信息溯源</div>
+                        <div class="demo-accuracy">89.42%</div>
+                    </div>
+                    <div class="demo-content">
+                        <input type="text" id="rc3Input" class="demo-input" placeholder="输入信息或话题（如：某新闻事件标题）" />
+                        <button class="demo-button" onclick="analyzeRC3()">🔗 追踪来源</button>
+                    </div>
+                    <div id="rc3Output" class="demo-output hidden">
+                        <div class="output-label">溯源分析结果</div>
+                        <div class="tracing-result">
+                            <div class="result-item">
+                                <div class="result-label">原始来源</div>
+                                <div class="result-value" id="rc3Source">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">传播距离</div>
+                                <div class="result-value" id="rc3Distance">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">话题热度</div>
+                                <div class="result-value" id="rc3Hotness">-</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">溯源可信度</div>
+                                <div class="result-value confidence" id="rc3Confidence">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                <!-- RC2 -->
-                <rect x="430" y="100" width="140" height="100" fill="#252525" stroke="#00e0ff" stroke-width="2" rx="4"/>
-                <text x="500" y="135" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">RC2</text>
-                <text x="500" y="155" text-anchor="middle" fill="#a0a0a0" font-size="11">Propagation</text>
-                <text x="500" y="175" text-anchor="middle" fill="#a0a0a0" font-size="11">Prediction</text>
-                <text x="500" y="195" text-anchor="middle" fill="#00e0ff" font-size="11" font-weight="600">95.37%</text>
-
-                <!-- RC2到RC3 -->
-                <path d="M 570 150 L 620 150" stroke="#333333" stroke-width="2" fill="none"/>
-
-                <!-- RC3 -->
-                <rect x="620" y="100" width="140" height="100" fill="#252525" stroke="#00e0ff" stroke-width="2" rx="4"/>
-                <text x="690" y="135" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">RC3</text>
-                <text x="690" y="155" text-anchor="middle" fill="#a0a0a0" font-size="11">Source</text>
-                <text x="690" y="175" text-anchor="middle" fill="#a0a0a0" font-size="11">Tracing</text>
-                <text x="690" y="195" text-anchor="middle" fill="#00e0ff" font-size="11" font-weight="600">89.42%</text>
-
-                <!-- RC3到RC4 -->
-                <path d="M 760 150 L 810 150" stroke="#333333" stroke-width="2" fill="none"/>
-
-                <!-- RC4 -->
-                <rect x="810" y="100" width="140" height="100" fill="#252525" stroke="#00e0ff" stroke-width="2" rx="4"/>
-                <text x="880" y="135" text-anchor="middle" fill="#00e0ff" font-size="12" font-weight="700">RC4</text>
-                <text x="880" y="155" text-anchor="middle" fill="#a0a0a0" font-size="11">Intervention</text>
-                <text x="880" y="175" text-anchor="middle" fill="#a0a0a0" font-size="11">Guidance</text>
-                <text x="880" y="195" text-anchor="middle" fill="#00e0ff" font-size="11" font-weight="600">82.5%</text>
-
-                <!-- RC4到输出 -->
-                <path d="M 950 150 L 1000 150" stroke="#333333" stroke-width="2" fill="none"/>
-
-                <!-- 输出 -->
-                <rect x="1000" y="120" width="140" height="60" fill="#1a1a1a" stroke="#00e0ff" stroke-width="2" rx="4"/>
-                <text x="1070" y="155" text-anchor="middle" fill="#00e0ff" font-size="14" font-weight="600">Decision</text>
-            </svg>
+                <!-- RC4 干预策略 -->
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <div class="demo-title">RC4 · 干预策略</div>
+                        <div class="demo-accuracy">82.5%</div>
+                    </div>
+                    <div class="demo-content">
+                        <select id="rc4Input" class="demo-input">
+                            <option value="">选择舆情类型...</option>
+                            <option value="negative">负面舆情</option>
+                            <option value="viral">热点传播</option>
+                            <option value="misinformation">虚假信息</option>
+                            <option value="crisis">危机事件</option>
+                        </select>
+                        <button class="demo-button" onclick="analyzeRC4()">💡 获取建议</button>
+                    </div>
+                    <div id="rc4Output" class="demo-output hidden">
+                        <div class="output-label">智能干预建议</div>
+                        <div class="strategy-box">
+                            <div class="strategy-item">
+                                <div class="strategy-label">推荐策略</div>
+                                <div class="strategy-value" id="rc4Strategy">-</div>
+                            </div>
+                            <div class="strategy-item">
+                                <div class="strategy-label">最佳时机</div>
+                                <div class="strategy-value" id="rc4Timing">-</div>
+                            </div>
+                            <div class="strategy-item">
+                                <div class="strategy-label">目标人群</div>
+                                <div class="strategy-value" id="rc4Target">-</div>
+                            </div>
+                            <div class="strategy-item">
+                                <div class="strategy-label">预期效果</div>
+                                <div class="strategy-value" id="rc4Effect">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
